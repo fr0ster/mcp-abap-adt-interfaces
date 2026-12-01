@@ -23,6 +23,12 @@ export interface IAbapRequestOptions {
    */
   noResend?: true | undefined;
   /**
+   * `true` makes a `304 Not Modified` the caller's answer, with its headers
+   * and an empty body, instead of a refusal. Every other status keeps today's
+   * verdict, and every resend stays as it is.
+   */
+  admitNotModified?: true | undefined;
+  /**
    * `true` sends the request stateless on HTTP and RFC whatever the
    * connection's session mode, and wins over a caller's
    * `x-sap-adt-sessiontype: stateful` header in any letter case. On the wire
