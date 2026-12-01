@@ -41,3 +41,25 @@ export const _statelessYes: IAbapRequestOptions = { ...base, stateless: 'yes' };
 export const _rawTextFalse: IAbapRequestOptions = { ...base, rawText: false };
 // @ts-expect-error a flag is `true`, not a string
 export const _rawTextYes: IAbapRequestOptions = { ...base, rawText: 'yes' };
+
+type Equal<A, B> =
+  (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2
+    ? true
+    : false;
+const assertTrue = <_T extends true>(): void => undefined;
+
+// admitNotModified is exactly `true | undefined`: not `boolean`, not required.
+assertTrue<Equal<IAbapRequestOptions['admitNotModified'], true | undefined>>();
+export const _admitNotModifiedTrue: IAbapRequestOptions = {
+  ...base,
+  admitNotModified: true,
+};
+export const _admitNotModifiedUndefined: IAbapRequestOptions = {
+  ...base,
+  admitNotModified: undefined,
+};
+export const _admitNotModifiedFalse: IAbapRequestOptions = {
+  ...base,
+  // @ts-expect-error a flag is `true` or absent, never `false`
+  admitNotModified: false,
+};
