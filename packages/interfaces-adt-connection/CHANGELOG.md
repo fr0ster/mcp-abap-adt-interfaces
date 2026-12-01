@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.3.1] - 2026-12-01
+
+### Added
+
+- **`admitNotModified` on `IAbapRequestOptions`**, `true` or absent (`?: true |
+  undefined`): `true` makes a `304 Not Modified` the caller's answer, with its
+  headers and an empty body, instead of a refusal. Every other status keeps
+  today's verdict, and every resend stays as it is. It is SAP's answer to a
+  conditional read (`If-None-Match`), not a failure. A connection that does not
+  know the flag ignores it until it is updated.
+
+  Types and documentation only. An ordinary call that omits the flag compiles
+  unchanged; code that enumerates `keyof IAbapRequestOptions` sees the new key,
+  as it did for `rawText` in 5.3.0.
+
 ## [5.3.0] - 2026-11-22
 
 ### Added
