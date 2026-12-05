@@ -5,7 +5,7 @@ The SAP and BTP half of authentication: SAP system configuration, the UAA client
 
 ## TL;DR
 
-- **The SAP system** — `ISapConfig`, a union by connection type since 4.0.0: `ISapHttpConfig` (a `url`, no RFC key) or `ISapRfcConfig` (`connectionType: 'rfc'`, `client`, a required `language`, no `url`, and one address: `ISapRfcApplicationServer` with `ashost` + `sysnr`, or `ISapRfcMessageServer` with `mshost` + `group` and `msserv`, `sysid` or both). Beside them `ISapConfigBase` (the authentication fields both shapes share), `ISapRfcLogon` (what every RFC shape states besides its address), `SapAuthType`, `SapConnectionType`. See [Migrating to 4.0.0](#migrating-to-400).
+- **The SAP system** — `ISapConfig`, a union by connection type since 4.0.0: `ISapHttpConfig` (a `url`, an optional `language` sent as `sap-language` on every request, no other RFC key) or `ISapRfcConfig` (`connectionType: 'rfc'`, `client`, a required `language`, no `url`, and one address: `ISapRfcApplicationServer` with `ashost` + `sysnr`, or `ISapRfcMessageServer` with `mshost` + `group` and `msserv`, `sysid` or both). Beside them `ISapConfigBase` (the authentication fields both shapes share), `ISapRfcLogon` (what every RFC shape states besides its address), `SapAuthType`, `SapConnectionType`. See [Migrating to 4.0.0](#migrating-to-400).
 - **The UAA client** — `IAuthorizationConfig`: the URL, client ID and secret a token is obtained and refreshed with.
 - **BTP** — `AUTH_TYPE_XSUAA` and the `AuthType`/`AUTH_TYPES` union over all three: XSUAA is a BTP service, so a set that includes it describes what a *BTP* connection accepts.
 - **Client certificates** — `ICertificateMaterialLoader`.
