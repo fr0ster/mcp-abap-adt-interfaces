@@ -457,7 +457,7 @@ declare const httpSaprouter: HttpKeys & { saprouter: string };
 const _httpSaprouter: ISapConfig = httpSaprouter;
 void _httpSaprouter;
 
-// @ts-expect-error HTTP takes no language
+// HTTP may state a language: it is sent as `sap-language` on every request.
 const _httpLanguageInline: ISapConfig = {
   authType: 'basic',
   url: 'https://h',
@@ -465,9 +465,15 @@ const _httpLanguageInline: ISapConfig = {
 };
 void _httpLanguageInline;
 declare const httpLanguage: HttpKeys & { language: string };
-// @ts-expect-error HTTP takes no language
 const _httpLanguage: ISapConfig = httpLanguage;
 void _httpLanguage;
+const _httpLanguageNumber: ISapConfig = {
+  authType: 'basic',
+  url: 'https://h',
+  // @ts-expect-error a language is a string
+  language: 42,
+};
+void _httpLanguageNumber;
 
 // A spread of an `ISapHttpConfig` into an RFC literal: its `url` comes along.
 // @ts-expect-error an RFC config has no url

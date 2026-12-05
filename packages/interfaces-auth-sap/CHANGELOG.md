@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-05
+
+### Added
+
+- **`ISapHttpConfig.language`: the logon language of an HTTP destination.**
+  `language?: string` replaces `language?: never`. It is sent as the
+  `sap-language` header on every request: the two-letter ISO code (`EN`, `DE`),
+  passed as it is; a one-letter key does not switch the language. Absent:
+  nothing is sent, and SAP answers in the user's own language.
+  `ISapRfcLogon.language: string` is unchanged (required on RFC). An added
+  optional field; types and documentation, no logic.
+
 ## [4.0.0] - 2026-11-08
 
 ### Changed (breaking)

@@ -5,7 +5,7 @@ The SAP and BTP half of authentication: SAP system configuration, the UAA client
 
 ## TL;DR
 
-- **The SAP system** — `ISapConfig`, a union by connection type since 4.0.0: `ISapHttpConfig` (a `url`, no RFC key) or `ISapRfcConfig` (`connectionType: 'rfc'`, `client`, `language`, no `url`, and one address: `ISapRfcApplicationServer` with `ashost` + `sysnr`, or `ISapRfcMessageServer` with `mshost` + `group` and `msserv`, `sysid` or both). Beside them `ISapConfigBase` (the authentication fields both shapes share), `ISapRfcLogon` (what every RFC shape states besides its address), `SapAuthType`, `SapConnectionType`. See [Migrating to 4.0.0](#migrating-to-400).
+- **The SAP system** — `ISapConfig`, a union by connection type since 4.0.0: `ISapHttpConfig` (a `url`, no RFC key) or `ISapRfcConfig` (`connectionType: 'rfc'`, `client`, a required `language`, no `url`, and one address: `ISapRfcApplicationServer` with `ashost` + `sysnr`, or `ISapRfcMessageServer` with `mshost` + `group` and `msserv`, `sysid` or both). Beside them `ISapConfigBase` (the authentication fields both shapes share), `ISapRfcLogon` (what every RFC shape states besides its address), `SapAuthType`, `SapConnectionType`. See [Migrating to 4.0.0](#migrating-to-400).
 - **The UAA client** — `IAuthorizationConfig`: the URL, client ID and secret a token is obtained and refreshed with.
 - **BTP** — `AUTH_TYPE_XSUAA` and the `AuthType`/`AUTH_TYPES` union over all three: XSUAA is a BTP service, so a set that includes it describes what a *BTP* connection accepts.
 - **Client certificates** — `ICertificateMaterialLoader`.
@@ -58,7 +58,7 @@ function origin(config: ISapConfig): string | undefined {
 - **Narrow on `connectionType` before using `url` as a string**: on the unnarrowed `ISapConfig`, `config.url` compiles but reads `string | undefined` (RFC declares it `url?: never`); only on `ISapHttpConfig` is it a definite `string`. `connectionType` `'http'` or absent is HTTP, so an HTTP literal compiles unchanged unless it states an RFC key.
 - **`ISapConfig` is a union type alias, not an interface**: `interface X extends ISapConfig {}` no longer compiles. Extend the branch you mean (`ISapHttpConfig`, `ISapRfcApplicationServer`), or intersect in a type alias: `type X = ISapConfig & { … }`, which is also the way for `ISapRfcMessageServer`.
 - **An RFC config states `client`, `language` and exactly one address**, and no `url`: `ashost` + `sysnr`, or `mshost` + `group` with `msserv`, `sysid` or both. One that gave its host and system number through `url` (`http://host:80NN`) states `ashost: 'host'`, `sysnr: 'NN'`. Nothing is defaulted: no client `000`, no language `EN`, no group `PUBLIC`.
-- **`saprouter` and `language` are RFC only**; an HTTP config removes `saprouter`.
+- **`saprouter` is RFC only**; an HTTP config removes it. **`language` is optional on HTTP since 4.1.0** (sent as `sap-language` on every request; the two-letter ISO code, passed as it is — a one-letter key does not switch the language; absent, SAP answers in the user's own language) and required on RFC.
 - **`ashost`, `sysnr` and `language` are new.**
 - **Build each config inside the branch that knows its wire, and omit a key that does not belong** instead of setting it to `undefined`: without `exactOptionalPropertyTypes`, `?: never` accepts `undefined`.
 

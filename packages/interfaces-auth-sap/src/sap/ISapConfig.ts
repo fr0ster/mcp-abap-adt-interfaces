@@ -47,7 +47,12 @@ export interface ISapHttpConfig extends ISapConfigBase {
   sysid?: never;
   group?: never;
   saprouter?: never;
-  language?: never;
+  /**
+   * The logon language, sent as the `sap-language` header on every request.
+   * SAP takes the two-letter ISO code (`EN`, `DE`); the value is passed as it is.
+   * Absent: nothing is sent, and SAP answers in the user's own language.
+   */
+  language?: string;
 }
 
 /**
