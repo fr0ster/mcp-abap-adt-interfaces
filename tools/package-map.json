@@ -307,6 +307,7 @@
   "IAdtUtilityCodeTables": "interfaces-adt",
   "IAdtValidatable": "interfaces-adt",
   "IAdtVersionable": "interfaces-adt",
+  "IAdtVersionListable": "interfaces-adt",
   "IAdtVirtualFolders": "interfaces-adt",
   "IAdtWhereUsed": "interfaces-adt",
   "IAdtWhereUsedParamsOf": "interfaces-adt",
