@@ -68,6 +68,14 @@ types promised; removing them was a breaking release that made the types honest.
 read, update, delete, validate, activate, lock — and not versioning, checking or
 transports, because nothing measured says a `PROG/I` include has them.
 
+> **The example has dated (2026-12-14).** Since then `versions` of a `PROG/I`
+> include was measured — on premise (34.5.0) and on SAP_BASIS 7.40 SP04
+> (34.7.0) — and the type tables list it for those releases, not for ABAP
+> cloud, where it is not measured. What a release serves is the table's
+> contract, per variant; what a client's factory return offers is the
+> client's, narrowed to what it implements. The rule stands: a capability is
+> listed where it was measured, and missing where it was not.
+
 **What would change it.** A capability that genuinely varies *within* one type —
 present on one release and absent on the next, with callers needing to ask at
 runtime rather than at compile time. Nothing measured behaves that way yet:
