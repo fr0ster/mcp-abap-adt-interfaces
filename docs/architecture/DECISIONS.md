@@ -3475,6 +3475,38 @@ exception the owner's rule does not admit.
 settings document, a PUT that keeps the settings it does not name. Then a
 change is one PUT of the changes, and no read is needed.
 
+## 54. `interfaces-adt` lives in the repository that uses it
+
+**Decided 2026-12-24, after interfaces-adt 34.8.0.** It narrows decision 26 for
+one package.
+
+**The problem.** The ADT object contracts are used by one implementation,
+`@mcp-abap-adt/adt-clients` (the README's own test: "who imports it —
+`adt-clients` and whatever replaces its objects"), yet were developed and
+released in another repository. The owner's decision: contracts live where they
+are used, and a package is published from one place only.
+
+**Decided.** `@mcp-abap-adt/interfaces-adt` moved, with its history, to
+[`mcp-abap-adt-clients`](https://github.com/fr0ster/mcp-abap-adt-clients)
+(`packages/interfaces-adt`), and is developed and released there from 34.9.0 on.
+Versions up to 34.8.0 were released from here, and their tags stay. The package
+is deleted from this tree and from `publishOrder`, so `release:publish` can no
+longer publish it from here: a package is published from one place only. The
+tools that existed for it alone went with it — `tools/check-error-union.js`
+(`npm run check:errors`, its CI step), which read only `interfaces-adt`'s
+source, and `tools/surface-removed.txt`, whose every entry named one of its
+symbols; its 543 entries left `tools/package-map.json`, and the other checks
+(placement, graph, packed tarballs, the release tool) were narrowed to the
+seven packages that stay. The contract is still a contract — no implementation
+in it, its own package and version line; only where it is developed changed.
+
+**Against.** Keeping it here, beside the other contract packages, under one
+set of checks.
+
+**Why now.** Only a change in `adt-clients` makes the contracts change, and new
+tools keep coming: releasing this repository for every such change was the
+cost the owner named.
+
 ## Open, and what would settle it
 
 Not decisions. These are questions this repository has met and deliberately left

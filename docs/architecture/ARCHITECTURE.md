@@ -11,6 +11,17 @@ the inventory: which symbol lives where.
 Measured against the tree at 30.0.0. Numbers here are counted from the emitted
 `dist/index.d.ts`, not from memory.
 
+**`@mcp-abap-adt/interfaces-adt` is no longer in this repository.** It moved,
+with its history, to
+[`mcp-abap-adt-clients`](https://github.com/fr0ster/mcp-abap-adt-clients)
+(`packages/interfaces-adt`), where it is developed and released from 34.9.0 on;
+versions up to 34.8.0 were released from here. The ADT object contracts live
+beside the implementation that uses them and are published from that one place
+(decision 54). What this file says about them — the two axes, the ADT families,
+the seam, the type tables — describes that package as it stood when it left;
+its own repository is where it is kept true now. The counts below still
+include it.
+
 ---
 
 ## 1. What this package is
@@ -60,17 +71,18 @@ depend on a sibling contract package, and on nothing else:
 interfaces-utils          interfaces-network
        ▲                        ▲            ▲
 interfaces-auth   interfaces-adt-connection   interfaces-calm
-       ▲                        ▲
-interfaces-auth-sap       interfaces-adt
+       ▲
+interfaces-auth-sap
        ▲
 interfaces-auth-broker
 ```
 
-Six edges, and each one is the only dependency its package has.
+Five edges, and each one is the only dependency its package has.
 `interfaces-adt-connection` reaches `interfaces-network` for the HTTP frame and
-nothing else; `interfaces-adt` reaches the connection, because its strategies
-are handed an `IAdtWireResponse`, and gets the frame through it — since 11.0.0
-it has no edge to `interfaces-network` of its own (decision 38).
+nothing else; `interfaces-adt`, now in `mcp-abap-adt-clients`, reaches the
+connection as a published package, because its strategies are handed an
+`IAdtWireResponse`, and gets the frame through it — since 11.0.0 it has no edge
+to `interfaces-network` of its own (decision 38).
 `interfaces-calm` reaches `interfaces-network` for the same frame, Cloud ALM
 having no ABAP in it; `interfaces-auth` reaches `interfaces-utils` for
 `ILogger`, and `interfaces-auth-sap` reaches `interfaces-auth` — `utils` arrives
@@ -301,9 +313,12 @@ distinction decides which rules above apply.
 all, decision 35 for which package). A contract lives where its **own fields**
 put it, not with its first acceptor:
 
-- `@mcp-abap-adt/interfaces-adt` — the ADT contracts and the ABAP connection,
-  and nothing else. `ITimeoutConfig` is here rather than in `-network` because
-  `csrf` names an SAP operation.
+- `@mcp-abap-adt/interfaces-adt` — the ADT object contracts, and nothing else.
+  Developed and released in `mcp-abap-adt-clients` from 34.9.0 on (decision
+  54).
+- `@mcp-abap-adt/interfaces-adt-connection` — the ABAP connection.
+  `ITimeoutConfig` is here rather than in `-network` because `csrf` names an
+  SAP operation.
 - `@mcp-abap-adt/interfaces-network` — the HTTP frame `IHttpWireResponse`,
   `HttpError`, the WebSocket transport, the network error codes, and **every**
   header name with the five groups over them: a header name says how a value
@@ -434,9 +449,9 @@ push to `master`. What it runs:
    `noFallthroughCasesInSwitch`, `noImplicitOverride`,
    `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. `npm run
    lint:check` fails on a warning, and `noExplicitAny` is an error.
-2. **The typechecks** — 75 files of compile-only assertions (44 in
-   `interfaces-adt`, 14 in `interfaces-auth`, 6 in `interfaces-auth-broker`,
-   6 in `interfaces-auth-sap`, 5 in `interfaces-adt-connection`),
+2. **The typechecks** — compile-only assertions (14 in `interfaces-auth`,
+   6 in `interfaces-auth-broker`, 6 in `interfaces-auth-sap`, 5 in
+   `interfaces-adt-connection`; the 44 of `interfaces-adt` moved with it),
    including the ones that must *fail* (`@ts-expect-error`). They are the tests
    of a package that has nothing to run.
 3. **Enumerate, edit, count** — a removal is verified by listing the targets,
