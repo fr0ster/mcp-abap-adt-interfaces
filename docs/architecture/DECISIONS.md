@@ -2455,7 +2455,8 @@ Documentation is the honest form for that knowledge: it can say what a domain
 document looks like without claiming to be normative.
 
 **What keeps it true.** The typecheck in
-`packages/interfaces-adt/src/__typechecks__/capabilityAtoms.ts`: a config
+[`packages/interfaces-adt/src/__typechecks__/capabilityAtoms.ts`](https://github.com/fr0ster/mcp-abap-adt-clients/blob/main/packages/interfaces-adt/src/__typechecks__/capabilityAtoms.ts)
+(in `mcp-abap-adt-clients` since the package moved, decision 54): a config
 variable carrying `source` is refused by `create`, for a variable and not only
 for a literal. It was written when the exclusion named `sourceCode`, and when
 the field was renamed the exclusion went on pointing at a name nothing used —
@@ -3494,8 +3495,9 @@ is deleted from this tree and from `publishOrder`, so `release:publish` can no
 longer publish it from here: a package is published from one place only. The
 tools that existed for it alone went with it — `tools/check-error-union.js`
 (`npm run check:errors`, its CI step), which read only `interfaces-adt`'s
-source, and `tools/surface-removed.txt`, whose every entry named one of its
-symbols; its 543 entries left `tools/package-map.json`, and the other checks
+source, and the 84 entries of `tools/surface-removed.txt` that named its
+symbols (the file stays, with the removals of `interfaces-auth`); its 543
+entries left `tools/package-map.json`, and the other checks
 (placement, graph, packed tarballs, the release tool) were narrowed to the
 seven packages that stay. The contract is still a contract — no implementation
 in it, its own package and version line; only where it is developed changed.

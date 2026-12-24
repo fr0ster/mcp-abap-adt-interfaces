@@ -356,7 +356,7 @@ is in the shape rather than the number.
 | directory | what it holds |
 |---|---|
 | `adt/` (42 files) | the ADT type tables — `ADT_TYPES_ONPREM`, `ADT_TYPES_CLOUD`, `ADT_TYPES_BASIS_740`, their entry shape and the code types derived from them (decision 47), and the utility code tables beside them (`ADT_UTILITY_CODES_*`) —, the capability atoms (`IAdtCreatable`, `IAdtReadable`, `IAdtMetadataReadable`, `IAdtEnhancementHost` and `IAdtIncludeEnhancementHost` for a host's enhancement elements and options, …), one file per ADT object type with its config and low-level params (the service binding's also with its two reads beyond the lifecycle, `IAdtServiceBindingTypes` and `IAdtServiceGroupReadable`), the cross-cutting utilities (`IAdtInformationSystem` and the four atoms it composes, `IAdtRepositoryStructure`, `IAdtGroupLifecycle`, `IAdtDataPreview`, `IAdtDiscovery`, `IAdtObjectAccess`), transport, abapGit, client options, content types |
-| `runtime/` (16) | what a system says about itself after the fact — the profiler, the ABAP and SQL traces, dumps, ATC (log and run), application log, the application job definitions (`IApplicationJobCatalog`, `IApplicationJobTemplate`), the ABAP keyword documentation (`IAbapKeywordDocumentation`), DDIC activation, gateway errors, system messages (`ISystemMessages`: the collection only, SAP serves no per-message read; see the interfaces-adt 31.0.0 migration in its CHANGELOG) — and while it runs: the ABAP and AMDP debuggers, memory snapshots |
+| `runtime/` (16) | what a system says about itself after the fact — the profiler, the ABAP and SQL traces, dumps, ATC (log and run), application log, the application job definitions (`IApplicationJobCatalog`, `IApplicationJobTemplate`), the ABAP keyword documentation (`IAbapKeywordDocumentation`), DDIC activation, gateway errors, system messages (`ISystemMessages`: the collection only, SAP serves no per-message read; see the interfaces-adt 31.0.0 migration in [its CHANGELOG](https://github.com/fr0ster/mcp-abap-adt-clients/blob/main/packages/interfaces-adt/CHANGELOG.md)) — and while it runs: the ABAP and AMDP debuggers, memory snapshots |
 | `service/` (1) | the service binding: what it has that the atoms do not cover |
 | `feeds/` (2) | the ADT feed repository |
 | `execution/` (3) | being run: `IAdtRunnable`, the two profiler atoms, trace scheduling, and the two executors composed from them |
@@ -408,11 +408,11 @@ Since `interfaces-adt` 19.0.0, a member whose request sets both `Accept` and
 `Content-Type` takes the pair as `options.headers: IAdtHeaders`, required, and
 sends exactly that pair; the implementation supplies none of its own for it.
 A member whose request sets one of the two, or neither, takes no `headers`.
-The members are listed in the `interfaces-adt` README, "A request's own
+The members are listed in the [`interfaces-adt` README](https://github.com/fr0ster/mcp-abap-adt-clients/blob/main/packages/interfaces-adt/README.md), "A request's own
 headers".
 
 The last row is the test the package is built to pass, and it is asserted rather
-than assumed: `interfaces-adt/src/__typechecks__/` contains 24 files whose job is to prove that
+than assumed: [`interfaces-adt/src/__typechecks__/`](https://github.com/fr0ster/mcp-abap-adt-clients/blob/main/packages/interfaces-adt/src/__typechecks__) contained 24 files whose job is to prove that
 something written **outside** this package can satisfy each contract — one family
 alone, composed families, a consumer's own readings, and the shapes that must
 *not* compile.

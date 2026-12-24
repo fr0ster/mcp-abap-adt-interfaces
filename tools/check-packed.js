@@ -20,6 +20,15 @@ const problems = [];
 const map = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tools', 'package-map.json'), 'utf8'),
 );
+// The removals `check-surface.js` used to read too. A symbol retired at a major
+// is importable from nowhere, so it is left out of the consumer this compiles:
+// asking for it would fail on purpose and say nothing about the tarballs.
+const removed = fs
+  .readFileSync(path.join(ROOT, 'tools', 'surface-removed.txt'), 'utf8')
+  .split('\n')
+  .map((line) => line.trim())
+  .filter((line) => line !== '' && !line.startsWith('#'))
+  .map((line) => line.split(/\s+/)[0]);
 const rootManifest = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'),
 );
@@ -117,9 +126,9 @@ try {
     // That facade is deleted, so the import would not resolve and would say
     // nothing about the tarballs. What is worth proving is the opposite: each
     // package is installable and self-sufficient.
-    const sample = Object.entries(map).filter(
-      ([, pkg]) => pkg !== 'interfaces' && pkg !== undefined,
-    );
+    const sample = Object.entries(map)
+      .filter(([, pkg]) => pkg !== 'interfaces' && pkg !== undefined)
+      .filter(([name]) => !removed.includes(name));
     checkedTypes = sample.length;
     const source = [
       ...sample.map(
