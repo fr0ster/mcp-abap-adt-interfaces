@@ -21,7 +21,6 @@ const ALLOWED = {
   'interfaces-auth-broker': ['interfaces-auth-sap'],
   'interfaces-calm': ['interfaces-network'],
   'interfaces-adt-connection': ['interfaces-network'],
-  'interfaces-adt': ['interfaces-adt-connection'],
 };
 
 function tsFiles(dir) {

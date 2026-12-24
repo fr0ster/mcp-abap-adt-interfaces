@@ -27,7 +27,6 @@ const map = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tools', 'package-map.json'), 'utf8'),
 );
 const packages = [
-  'interfaces-adt',
   'interfaces-adt-connection',
   'interfaces-auth',
   'interfaces-auth-broker',

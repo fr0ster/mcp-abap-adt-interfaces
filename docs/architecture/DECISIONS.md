@@ -2455,7 +2455,8 @@ Documentation is the honest form for that knowledge: it can say what a domain
 document looks like without claiming to be normative.
 
 **What keeps it true.** The typecheck in
-`packages/interfaces-adt/src/__typechecks__/capabilityAtoms.ts`: a config
+[`packages/interfaces-adt/src/__typechecks__/capabilityAtoms.ts`](https://github.com/fr0ster/mcp-abap-adt-clients/blob/main/packages/interfaces-adt/src/__typechecks__/capabilityAtoms.ts)
+(in `mcp-abap-adt-clients` since the package moved, decision 54): a config
 variable carrying `source` is refused by `create`, for a variable and not only
 for a literal. It was written when the exclusion named `sourceCode`, and when
 the field was renamed the exclusion went on pointing at a name nothing used —
@@ -3474,6 +3475,39 @@ exception the owner's rule does not admit.
 **What would change it.** Decision 51's condition: SAP accepting a partial
 settings document, a PUT that keeps the settings it does not name. Then a
 change is one PUT of the changes, and no read is needed.
+
+## 54. `interfaces-adt` lives in the repository that uses it
+
+**Decided 2026-12-24, after interfaces-adt 34.8.0.** It narrows decision 26 for
+one package.
+
+**The problem.** The ADT object contracts are used by one implementation,
+`@mcp-abap-adt/adt-clients` (the README's own test: "who imports it —
+`adt-clients` and whatever replaces its objects"), yet were developed and
+released in another repository. The owner's decision: contracts live where they
+are used, and a package is published from one place only.
+
+**Decided.** `@mcp-abap-adt/interfaces-adt` moved, with its history, to
+[`mcp-abap-adt-clients`](https://github.com/fr0ster/mcp-abap-adt-clients)
+(`packages/interfaces-adt`), and is developed and released there from 34.9.0 on.
+Versions up to 34.8.0 were released from here, and their tags stay. The package
+is deleted from this tree and from `publishOrder`, so `release:publish` can no
+longer publish it from here: a package is published from one place only. The
+tools that existed for it alone went with it — `tools/check-error-union.js`
+(`npm run check:errors`, its CI step), which read only `interfaces-adt`'s
+source, and the 84 entries of `tools/surface-removed.txt` that named its
+symbols (the file stays, with the removals of `interfaces-auth`); its 543
+entries left `tools/package-map.json`, and the other checks
+(placement, graph, packed tarballs, the release tool) were narrowed to the
+seven packages that stay. The contract is still a contract — no implementation
+in it, its own package and version line; only where it is developed changed.
+
+**Against.** Keeping it here, beside the other contract packages, under one
+set of checks.
+
+**Why now.** Only a change in `adt-clients` makes the contracts change, and new
+tools keep coming: releasing this repository for every such change was the
+cost the owner named.
 
 ## Open, and what would settle it
 
